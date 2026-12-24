@@ -127,27 +127,25 @@ npm run dev
 
 Open <http://localhost:5173>. Register an organization — the first user becomes the **admin**.
 
-## 7. Deploy to Vercel (so QR codes are publicly scannable)
+## 7. Deploy to Firebase Hosting (so QR codes are publicly scannable)
 
-The app is a static Vite SPA. It's hosted on **Vercel**:
+The app is a static Vite SPA. It's hosted on **Firebase Hosting**:
 
 ```bash
-npm i -g vercel       # if not already installed
-vercel login
-vercel --prod         # build = "npm run build", output = "dist" (auto-detected)
+npm run build
+firebase deploy --only hosting
 ```
 
-- [`vercel.json`](./vercel.json) rewrites all paths to `/index.html` so client-side routes
-  (`/qr/:token`, `/app/*`) work on refresh/deep-link.
-- Set the six `VITE_FIREBASE_*` values as **Environment Variables** in the Vercel project
-  (Project → Settings → Environment Variables), then redeploy.
-- In **Firebase Console → Authentication → Settings → Authorized domains**, add your Vercel domain
-  (e.g. `your-app.vercel.app`) so login works on the live site.
+- [`firebase.json`](./firebase.json) serves the `dist` build, rewrites client-side routes
+  (`/app/*`) to `/index.html`, and 302-redirects `/qr/:token` to
+  `https://weehs-4eb28.web.app/qr/:token`.
+- Put the six `VITE_FIREBASE_*` values in `.env` **before** `npm run build` so they are
+  baked into the production bundle.
+- In **Firebase Console → Authentication → Settings → Authorized domains**, add your
+  Firebase Hosting domain (e.g. `your-project.web.app`) so login works on the live site.
 
-QR codes encode `https://<your-app>/qr/<token>`, which renders live extinguisher details to
-anyone who scans them.
-
-(You can alternatively `npm run build && firebase deploy --only hosting` if you prefer Firebase Hosting.)
+QR codes encode `https://<your-app>/qr/<token>`, which redirects to the public QR page
+and renders live extinguisher details to anyone who scans them.
 
 ---
 
