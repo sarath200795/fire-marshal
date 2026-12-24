@@ -11,6 +11,13 @@
   "hosting": {
     "public": "dist",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "redirects": [
+      {
+        "source": "/qr/:token",
+        "destination": "https://weehs-4eb28.web.app/qr/:token",
+        "type": 302
+      }
+    ],
     "rewrites": [
       {
         "source": "**",
